@@ -11,14 +11,14 @@ main{width:min(440px,90%);padding:30px;background:white;border-radius:20px;box-s
 <script>
 (async()=>{
  const $=s=>document.getElementById(s),say=t=>$('status').textContent=t,bar=$('bar'),retry=$('retry');
- const k=location.hash.slice(1);
+ const k=location.hash.slice(1).split('~')[0];
  if(!/^[a-zA-Z0-9_-]{43}$/.test(k))return;
  if(!globalThis.crypto?.subtle||!window.DecompressionStream){say('Откройте ссылку в актуальной версии Safari, Chrome или Firefox.');return}
  retry.onclick=()=>location.reload();
  try{
  const raw=Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const files=["data-84704374406e-0.bin","data-84704374406e-1.bin","data-84704374406e-2.bin","data-84704374406e-3.bin","data-84704374406e-4.bin","data-84704374406e-5.bin","data-84704374406e-6.bin","data-84704374406e-7.bin","data-84704374406e-8.bin","data-84704374406e-9.bin","data-84704374406e-10.bin","data-84704374406e-11.bin","data-84704374406e-12.bin","data-84704374406e-13.bin","data-84704374406e-14.bin","data-84704374406e-15.bin"];
+ const files=["data-366081ab21f1-0.bin","data-366081ab21f1-1.bin","data-366081ab21f1-2.bin","data-366081ab21f1-3.bin","data-366081ab21f1-4.bin","data-366081ab21f1-5.bin","data-366081ab21f1-6.bin","data-366081ab21f1-7.bin","data-366081ab21f1-8.bin","data-366081ab21f1-9.bin","data-366081ab21f1-10.bin","data-366081ab21f1-11.bin","data-366081ab21f1-12.bin","data-366081ab21f1-13.bin","data-366081ab21f1-14.bin","data-366081ab21f1-15.bin"];
  bar.max=files.length;bar.value=0;bar.hidden=false;
  say('Загружаем модель…');
  const chunks=[];
