@@ -18,7 +18,7 @@ main{width:min(440px,90%);padding:30px;background:white;border-radius:20px;box-s
  try{
  const raw=Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const files=["data-18a2c3ef9f88-0.bin","data-18a2c3ef9f88-1.bin","data-18a2c3ef9f88-2.bin","data-18a2c3ef9f88-3.bin","data-18a2c3ef9f88-4.bin","data-18a2c3ef9f88-5.bin","data-18a2c3ef9f88-6.bin","data-18a2c3ef9f88-7.bin","data-18a2c3ef9f88-8.bin","data-18a2c3ef9f88-9.bin","data-18a2c3ef9f88-10.bin","data-18a2c3ef9f88-11.bin","data-18a2c3ef9f88-12.bin","data-18a2c3ef9f88-13.bin","data-18a2c3ef9f88-14.bin","data-18a2c3ef9f88-15.bin"];
+ const files=["data-11430e28b55d-0.bin","data-11430e28b55d-1.bin","data-11430e28b55d-2.bin","data-11430e28b55d-3.bin","data-11430e28b55d-4.bin","data-11430e28b55d-5.bin","data-11430e28b55d-6.bin","data-11430e28b55d-7.bin","data-11430e28b55d-8.bin","data-11430e28b55d-9.bin","data-11430e28b55d-10.bin","data-11430e28b55d-11.bin","data-11430e28b55d-12.bin","data-11430e28b55d-13.bin","data-11430e28b55d-14.bin","data-11430e28b55d-15.bin"];
  bar.max=files.length;bar.value=0;bar.hidden=false;
  say('Загружаем модель · 24 МБ');
  const chunks=[];
