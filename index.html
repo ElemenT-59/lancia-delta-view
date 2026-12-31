@@ -18,7 +18,7 @@ main{width:min(440px,90%);padding:30px;background:white;border-radius:20px;box-s
  try{
  const raw=Uint8Array.from(atob(k.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const files=["data-0908c9e75abd-0.bin","data-0908c9e75abd-1.bin","data-0908c9e75abd-2.bin","data-0908c9e75abd-3.bin","data-0908c9e75abd-4.bin","data-0908c9e75abd-5.bin","data-0908c9e75abd-6.bin","data-0908c9e75abd-7.bin","data-0908c9e75abd-8.bin","data-0908c9e75abd-9.bin","data-0908c9e75abd-10.bin","data-0908c9e75abd-11.bin","data-0908c9e75abd-12.bin","data-0908c9e75abd-13.bin","data-0908c9e75abd-14.bin","data-0908c9e75abd-15.bin"];
+ const files=["data-d62af5ad182b-0.bin","data-d62af5ad182b-1.bin","data-d62af5ad182b-2.bin","data-d62af5ad182b-3.bin","data-d62af5ad182b-4.bin","data-d62af5ad182b-5.bin","data-d62af5ad182b-6.bin","data-d62af5ad182b-7.bin","data-d62af5ad182b-8.bin","data-d62af5ad182b-9.bin","data-d62af5ad182b-10.bin","data-d62af5ad182b-11.bin","data-d62af5ad182b-12.bin","data-d62af5ad182b-13.bin","data-d62af5ad182b-14.bin","data-d62af5ad182b-15.bin"];
  bar.max=files.length;bar.value=0;bar.hidden=false;
  say('Загружаем модель…');
  const chunks=[];
@@ -31,13 +31,27 @@ main{width:min(440px,90%);padding:30px;background:white;border-radius:20px;box-s
   }
  }
  await Promise.all([fetchPart(),fetchPart(),fetchPart()]);
- const buf=new Uint8Array(await new Blob(chunks).arrayBuffer());
+ let buf=new Uint8Array(await new Blob(chunks).arrayBuffer());
  chunks.length=0;
  say('Открываем сборку…');
- const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
- const stream=new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'));
+ let payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
+ buf=null;
+ const bytes=new Uint8Array(payload),end=bytes.indexOf(10);
+ const [len,sizes]=JSON.parse(new TextDecoder().decode(bytes.subarray(0,end)));
+ let p=end+1+len;
+ const assets={frames:{}};
+ for(const [id,n] of sizes){
+  if(id===492||id===493){
+   let binary='';for(let i=p;i<p+n;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(p+n,i+8192)));
+   assets.frames[id]=btoa(binary)
+  }else if(typeof id==='number')assets.frames[id]=new Blob([bytes.subarray(p,p+n)],{type:'image/webp'});
+  else assets[id]=new Blob([bytes.subarray(p,p+n)]);
+  p+=n
+ }
+ if(p!==bytes.length||Object.keys(assets.frames).length!==575)throw Error('incomplete');
+ const stream=new Blob([bytes.subarray(end+1,end+1+len)]).stream().pipeThrough(new DecompressionStream('gzip'));
  const page=(await new Response(stream).text()).replace("const url=location.href.split('#')[0];","const url=location.href;");
- document.open();document.write(page);document.close();
+ document.open();window.deltaAssets33=assets;document.write(page);document.close();
  }catch(e){bar.hidden=true;if(e.name==='OperationError'){say('Не удалось открыть сборку. Проверьте, что ссылка скопирована целиком.');return}say('Не удалось загрузить модель. Проверьте подключение и повторите попытку.');retry.hidden=false}
 })();
 </script></body></html>
