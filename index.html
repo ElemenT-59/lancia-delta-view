@@ -36,7 +36,7 @@ main{width:min(440px,90%);padding:30px;background:white;border-radius:20px;box-s
  say('Открываем сборку…');
  const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
  const stream=new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'));
- const page=await new Response(stream).text();
+ const page=(await new Response(stream).text()).replace("const url=location.href.split('#')[0];","const url=location.href;");
  document.open();document.write(page);document.close();
  }catch(e){bar.hidden=true;if(e.name==='OperationError'){say('Не удалось открыть сборку. Проверьте, что ссылка скопирована целиком.');return}say('Не удалось загрузить модель. Проверьте подключение и повторите попытку.');retry.hidden=false}
 })();
